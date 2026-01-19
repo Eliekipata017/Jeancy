@@ -16,7 +16,7 @@ header {
 .hero {
   position: relative;
   height: 100vh;
-  background: url('https://picsum.photos/1600/900') no-repeat center center/cover;
+  background: url('img/IMG-20260118-WA0130.jpg') no-repeat center center/cover;
   overflow-y: hidden;
 }
 
@@ -454,4 +454,172 @@ footer a:hover {
 .socials a:hover {
   transform: translateY(-5px);
   color: #4a90e2;
+}
+
+/* Animation fondu pour le hero */
+.overlay h2, 
+.overlay p {
+  opacity: 0; /* invisible au départ */
+  animation: fadeInHero 1.5s ease forwards;
+}
+
+/* Le titre apparaît en premier */
+.overlay h2 {
+  animation-delay: 0.3s;
+}
+
+/* Le paragraphe apparaît juste après */
+.overlay p {
+  animation-delay: 0.8s;
+}
+
+@keyframes fadeInHero {
+  from {
+    opacity: 0;
+    transform: translateY(-20px); /* léger mouvement vers le haut */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================= */
+/* RESPONSIVE DESIGN         */
+/* ========================= */
+
+/* Tablette (max-width: 992px) */
+@media (max-width: 992px) {
+  .overlay h2 {
+    font-size: 2.2rem;
+  }
+
+  .overlay p {
+    width: 90%; /* éviter largeur fixe */
+    font-size: 1rem;
+  }
+
+  .card {
+    flex-direction: column; /* texte au-dessus, image en dessous */
+    max-width: 100%;
+  }
+
+  .card-left, .card-right {
+    padding: 1.5rem;
+  }
+
+  .card-right img {
+    max-height: 300px;
+    object-fit: cover;
+  }
+}
+
+/* Mobile (max-width: 600px) */
+@media (max-width: 600px) {
+  header h2 {
+    font-size: 1rem;
+  }
+
+  .overlay h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .overlay p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .info-section {
+    padding: 2rem 1rem;
+  }
+
+  .about-section {
+    padding: 2rem 1rem;
+  }
+
+  .about-card {
+    padding: 1rem;
+  }
+
+  footer {
+    padding: 1.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .socials a {
+    font-size: 1.5rem;
+    margin: 0 5px;
+  }
+}
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  min-height: 100vh; /* plutôt que height fixe */
+  background: url('https://picsum.photos/1600/900') no-repeat center center;
+  background-size: cover; /* image toujours adaptée */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.6);
+  padding: 2rem;
+  text-align: center;
+  max-width: 100%; /* limite la largeur sur grands écrans */
+  border-radius: 8px;
+  left : -2em;
+}
+
+.overlay h2 {
+  font-size: clamp(1.8rem, 4vw, 3rem); /* s’adapte automatiquement */
+  margin-bottom: 1.5rem;
+}
+
+.overlay p {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 800px; /* limite la largeur */
+}
+
+
+.hero {
+
+  background: url('img/IMG-20260118-WA0130.jpg') no-repeat center center/cover;
+
+}
+
+.d-table {
+  padding: 2em;
+}
+
+.d-table h3{
+  color: #222;
+}
+
+.d-table table{
+  width: 100%;
+
+  border-collapse: collapse;
+}
+.d-table table td, .d-table table th{
+  padding: .9em;
+  text-align: center;
+  color: #222;
+  
+  border: 1px solid black;
+  
+}
+
+
+.d-table table th{
+  padding: .9em;
+  background-color: #00020f;
+  border-color: #fafafa;
+  color: white;
+
 }
